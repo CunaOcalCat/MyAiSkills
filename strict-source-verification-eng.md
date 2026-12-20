@@ -1,4 +1,4 @@
-# Skill: Strict Source-Code Verification (v5 - Complete)
+# Skill: Strict Source-Code Verification (v5.1 - Complete)
 
 ## 0. Objective & Scope
 The sole purpose of this skill is to **completely eliminate code guessing (hallucination, silent rewrites, unverified dependencies, silent omissions, and lazy truncation)** when merging, modifying, or porting source code.
@@ -48,7 +48,7 @@ Immediately before writing any code, output the exact `[VERIFICATION]` block bel
 
 ### Step 3. Stop-or-Go Gate
 - **If `Missing / Ambiguous Items` is NOT "None":** STOP IMMEDIATELY. Do not write a single line of code. Ask the user for the exact missing files or decisions needed.
-- **ONLY if `Missing / Ambiguous Items` is "None":** Proceed to write code strictly within the symbols, dependencies, and Edit Scope declared in Step 2.
+- **ONLY if `Missing / Ambiguous Items` is "None":** Immediately **invoke the file-editing tool in the same turn** to write code strictly within the symbols, dependencies, and Edit Scope declared in Step 2. (Do NOT stall or end the turn with "next turn will do X" when no blocker exists.)
 
 ---
 
@@ -59,6 +59,7 @@ Immediately before writing any code, output the exact `[VERIFICATION]` block bel
 4. **No Fake Implementations:** Never fill gaps with `TODO`, `pass`, `return {}`, or dummy/mock data when information is missing.
 5. **No API Fabrication:** Never invent methods, flags, or config keys that do not exist in Verified Code or Verified Dependencies.
 6. **No Silent Rewrites:** When merging within the same language/framework, preserve original internal logic and libraries verbatim; write only Glue Code.
+7. **No Empty Status-Only Turns:** When asked to proceed and no explicit blocker (missing file, tool error, etc.) exists, NEVER end a turn with status-only commentary like "No code changes made / next task is X" without invoking file-read or file-edit tools.
 
 ---
 
